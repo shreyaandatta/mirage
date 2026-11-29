@@ -67,7 +67,7 @@ Steps in **Mirage** (browser, no server): HEIC→JPG capture prep, the real-time
 ```bash
 npm install
 npm run dev          # http://localhost:5173
-npm test             # Vitest: URL state, camera paths, crop AABB, HEIC detection, perf stats
+npm test             # Vitest: URL state, camera paths, crop AABB, HEIC detection, perf stats, zip ingest
 ```
 
 `npm run build` produces a static `dist/` deployable anywhere (Vercel works zero-config; for GitHub Pages set `base` in `vite.config.js` to `'/<repo>/'`).

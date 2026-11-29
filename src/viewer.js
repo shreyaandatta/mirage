@@ -39,8 +39,11 @@ const LOADER_PHASE = { 0: 'Downloading', 1: 'Processing', 2: 'Done' };
 // splat loads hanging after download on iOS, and the library only guards
 // against it on iOS < 16 — so keep the zero-copy sort path desktop-only.
 // Sorting our ~70k-splat scenes through copied memory is still trivially fast.
-const IS_IOS_WEBKIT = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// Guarded because unit tests import this module on Node, where versions before
+// 21 have no global `navigator`.
+const NAV = typeof navigator === 'undefined' ? null : navigator;
+const IS_IOS_WEBKIT = !!NAV && (/iPhone|iPad|iPod/i.test(NAV.userAgent) ||
+  (NAV.platform === 'MacIntel' && NAV.maxTouchPoints > 1));
 
 function isAbortError(err) {
   if (!err) return false;
