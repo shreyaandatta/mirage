@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import JSZip from 'jszip';
-import { ingestZip, looksLikeZip } from './src/zipIngest.js';
+import { ingestZip, looksLikeZip } from '../src/zipIngest.js';
 
 async function makeZip(files) {
   const zip = new JSZip();
